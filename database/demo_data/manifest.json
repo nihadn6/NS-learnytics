@@ -1,0 +1,35 @@
+{
+  "synthetic": true,
+  "exported_at_utc": "2026-11-28T06:27:35.297613+00:00",
+  "activity_start": "2026-08-01",
+  "activity_end": "2026-11-27",
+  "counts": {
+    "announcements": 192,
+    "assignment_submissions": 7380,
+    "assignments": 192,
+    "attendance": 19584,
+    "class_join_requests": 96,
+    "classes": 24,
+    "enrollments": 1153,
+    "expenses": 192,
+    "marks": 3379,
+    "materials": 96,
+    "messages": 104,
+    "notifications": 26582,
+    "parent_student_links": 500,
+    "payments": 3610,
+    "student_of_the_month": 12,
+    "student_profiles": 500,
+    "teacher_profiles": 24,
+    "user_grade_forecast_settings": 0,
+    "user_risk_settings": 0,
+    "users": 1028
+  },
+  "learning_files": 892,
+  "credentials": "Passwords and QR tokens are generated on restore; live credentials are excluded.",
+  "sha256": {
+    "snapshot.json.gz": "cb1159f488ef65580741bea7b42b5c94e17a27fa0099d5f3fff4f8ad0362637d",
+    "learning_files.zip": "8b1b37d10fcf6abeac3973205074682f712d6b8bd21f1e9cbdcdd6f3008f60f4",
+    "student_directory.csv": "68e9d92b973af89055f952f543f9526da2f656a705b769db5fd42f25541f7290"
+  }
+}
