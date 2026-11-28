@@ -130,11 +130,11 @@ def teacher_dashboard():
 
             # Latest Test Grade Distribution
             cursor.execute("""
-                SELECT m.test_name, c.subject, MAX(m.date_recorded) as test_date
+                SELECT m.class_id, m.test_name, c.subject, MAX(m.date_recorded) as test_date
                 FROM marks m
                 JOIN classes c ON m.class_id = c.id
                 WHERE c.teacher_id = %s
-                GROUP BY m.test_name, c.subject
+                GROUP BY m.class_id, m.test_name, c.subject
                 ORDER BY test_date DESC LIMIT 1
             """, (user_id,))
             latest_test = cursor.fetchone()
@@ -149,8 +149,8 @@ def teacher_dashboard():
                     SELECT (m.marks_obtained / m.max_marks * 100) as pct
                     FROM marks m
                     JOIN classes c ON m.class_id = c.id
-                    WHERE c.teacher_id = %s AND m.test_name = %s
-                """, (user_id, latest_test_name))
+                    WHERE c.teacher_id = %s AND m.class_id = %s AND m.test_name = %s
+                """, (user_id, latest_test['class_id'], latest_test_name))
                 m_rows = cursor.fetchall()
                 for r in m_rows:
                     score = float(r['pct'] or 0)

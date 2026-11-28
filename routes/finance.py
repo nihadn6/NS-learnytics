@@ -414,19 +414,21 @@ def income_report():
             # Group by class for summary
             if teacher_id:
                 cursor.execute("""
-                    SELECT c.subject, SUM(p.amount) as total
+                    SELECT CONCAT(c.subject, ' - ', t.name) as subject, SUM(p.amount) as total
                     FROM payments p
                     JOIN classes c ON p.class_id = c.id
+                    JOIN users t ON t.id = c.teacher_id
                     WHERE c.teacher_id = %s AND p.payment_date BETWEEN %s AND %s
-                    GROUP BY c.subject
+                    GROUP BY c.id, c.subject, t.name
                 """, (teacher_id, start_date, end_date))
             else:
                 cursor.execute("""
-                    SELECT c.subject, SUM(p.amount) as total
+                    SELECT CONCAT(c.subject, ' - ', t.name) as subject, SUM(p.amount) as total
                     FROM payments p
                     JOIN classes c ON p.class_id = c.id
+                    JOIN users t ON t.id = c.teacher_id
                     WHERE p.payment_date BETWEEN %s AND %s
-                    GROUP BY c.subject
+                    GROUP BY c.id, c.subject, t.name
                 """, (start_date, end_date))
             class_summaries = cursor.fetchall()
 
@@ -436,18 +438,19 @@ def income_report():
                     SELECT DATE_FORMAT(p.payment_date, '%%Y-%%m') as month, SUM(p.amount) as total
                     FROM payments p
                     JOIN classes c ON p.class_id = c.id
-                    WHERE c.teacher_id = %s
+                    WHERE c.teacher_id = %s AND p.payment_date BETWEEN %s AND %s
                     GROUP BY month
                     ORDER BY month DESC
-                """, (teacher_id,))
+                """, (teacher_id, start_date, end_date))
             else:
                 cursor.execute("""
                     SELECT DATE_FORMAT(p.payment_date, '%%Y-%%m') as month, SUM(p.amount) as total
                     FROM payments p
                     JOIN classes c ON p.class_id = c.id
+                    WHERE p.payment_date BETWEEN %s AND %s
                     GROUP BY month
                     ORDER BY month DESC
-                """)
+                """, (start_date, end_date))
             monthly_summaries = cursor.fetchall()
 
             return render_template('income_report.html', 
